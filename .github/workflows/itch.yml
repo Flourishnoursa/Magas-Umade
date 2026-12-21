@@ -1,0 +1,35 @@
+name: Publish to itch.io
+
+on:
+  push:
+    branches: [main]
+    paths: ["game/**", ".github/workflows/itch.yml"]
+  workflow_dispatch:
+
+env:
+  # itch.io page as "username/game-slug", e.g. for https://alice.itch.io/my-game use "alice/my-game"
+  ITCH_TARGET: "USERNAME/GAME"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check settings
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then echo "::error::Add the BUTLER_API_KEY secret (itch.io API key) in Settings > Secrets and variables > Actions"; exit 1; fi
+          if [ "$ITCH_TARGET" = "USERNAME/GAME" ]; then echo "::error::Set ITCH_TARGET in this workflow to your itch.io username/game"; exit 1; fi
+
+      - name: Install butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler -V
+
+      - name: Push game to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: ./butler/butler push game "$ITCH_TARGET:html5" --userversion "${{ github.run_number }}"
