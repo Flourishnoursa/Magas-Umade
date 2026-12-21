@@ -228,7 +228,7 @@ input[type=range]{width:150px;accent-color:#ffd84a}
 .da::before{content:"";position:absolute;inset:0;background:#ff2a2a;clip-path:polygon(50% 0,100% 100%,50% 70%,0 100%);filter:drop-shadow(0 0 6px #f00)}
 </style>
 <div class="ov show" id="title"><div class="mm">
- <div class="logo"><div id="logoBox"></div><p>یک شوتر موجی سه‌بعدی به سبک پلی‌استیشن ۱</p></div>
+ <div class="logo"><div id="logoBox"></div><p id="slogan">مامان گفت در رو ببند… نبستی! حالا پنکه رو بچرخون.</p></div>
  <div class="menu">
   <div class="chip"><span class="av" id="avN">؟</span><b id="unm">بازیکن</b><button class="btn ghost" id="bName">تغییر نام</button></div>
   <button class="btn" id="bPlay"><span data-i="play"></span>بازی</button>
@@ -1147,7 +1147,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tAcc+=dt;
  requestAnimationFrame(frame);}
 addEventListener('resize',resize);resize();
 const ready=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('700 26px Ray'),document.fonts.load('900 26px Ray')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
-const boot=()=>{$('logoBox').innerHTML=LOGO();showName();showBest();buildVM();applyQ();requestAnimationFrame(frame);};ready.then(boot).catch(boot);
+const SLOGANS=['مامان گفت در رو ببند… نبستی! حالا پنکه رو بچرخون.','مگس‌ها اجاره نمی‌دن، ولی صاحب‌خونه شدن!','تنها سلاحت یه پنکه‌ی دهه شصتیه. موفق باشی!','دمپایی رو فراموش کن؛ عصر، عصرِ پنکه‌ست.','اینجا خونه‌ی ماست، نه رستوران مگس‌ها!'];
+const boot=()=>{const sg=$('slogan');if(sg)sg.textContent=SLOGANS[Math.random()*SLOGANS.length|0];$('logoBox').innerHTML=LOGO();showName();showBest();buildVM();applyQ();requestAnimationFrame(frame);};ready.then(boot).catch(boot);
 window.__dbg={S,W,P,U,RK,spawn:t=>spawn(t),EN:()=>EN,start:startGame,openShop,setFire:v=>fireHeld=v,ab1,ab2,ab3};
 }
 </script>
