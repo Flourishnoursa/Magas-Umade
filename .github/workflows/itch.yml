@@ -8,7 +8,7 @@ on:
 
 env:
   # itch.io page as "username/game-slug", e.g. for https://alice.itch.io/my-game use "alice/my-game"
-  ITCH_TARGET: "USERNAME/GAME"
+  ITCH_TARGET: "tow7xtra/magas-umade"
 
 jobs:
   publish:

@@ -8,7 +8,7 @@ A first-person, PS1-style wave shooter in Persian: hold a desk fan and blow flie
 ## Setup for itch.io
 1. Create the game page on itch.io once (Kind of project: HTML).
 2. Add the repository secret `BUTLER_API_KEY` (itch.io → Settings → API keys).
-3. Set `ITCH_TARGET` in `.github/workflows/itch.yml` to `username/game-slug`.
+3. `ITCH_TARGET` in `.github/workflows/itch.yml` is set to `tow7xtra/magas-umade` (https://tow7xtra.itch.io/magas-umade).
 4. After the first upload, tick “This file will be played in the browser” on the itch.io edit page.
 
 Font: Ray. Check that your font licence allows web embedding before making the game public.
