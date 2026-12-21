@@ -1,6 +1,12 @@
+![logo](logo.png)
+
 # مگس اومده! پنکه کجاست؟
 
 A first-person, PS1-style wave shooter in Persian: hold a desk fan and blow flies, mosquitoes, cockroaches, ants and bosses out of the living room.
+
+- **Modes:** Golabi (very easy, auto-aim and auto-fire, not ranked) and Ranked (hardest, scores go to the ranking)
+- **Ranking:** shared online when played inside Claude; on other sites (itch.io) it is stored on the player's device
+- **Upgrades** between waves, boss fights every 5 waves
 
 - `game/` – the playable build (`index.html` + Ray font files)
 - `.github/workflows/itch.yml` – uploads `game/` to itch.io with butler on every push to `main`
