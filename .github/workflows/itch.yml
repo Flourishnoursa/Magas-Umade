@@ -34,9 +34,13 @@ jobs:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
           set +e
-          ./butler/butler push game "$ITCH_TARGET:html5" --userversion "${{ github.run_number }}" > out.txt 2>&1
-          code=$?
-          cat out.txt
+          for try in 1 2 3; do
+            ./butler/butler push game "$ITCH_TARGET:html5" --userversion "${{ github.run_number }}" > out.txt 2>&1
+            code=$?
+            cat out.txt
+            [ $code -eq 0 ] && break
+            [ $try -lt 3 ] && sleep 20
+          done
           if [ $code -ne 0 ]; then
             msg=$(grep -v '^\s*$' out.txt | tail -n 4 | tr '\n' ' ' | sed 's/%/%25/g')
             echo "::error title=butler push failed::$msg"
