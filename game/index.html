@@ -774,7 +774,7 @@ function spawn(type,at){
  e.bs=g.scale.x;e.age=0;e.sq=0;g.scale.setScalar(.01);e.sh=new THREE.Mesh(shG,shM);e.sh.scale.setScalar(t.r*1.6);e.sh.position.set(p.x,.015,p.z);scene.add(e.sh);if(src==='window')e.wp=[V(-3+rnd(-.5,.5),2.2+rnd(-.35,.35),-RZ-1.8),V(-3+rnd(-.6,.6),2.2+rnd(-.4,.4),-RZ+1.4)];g.position.copy(p);scene.add(g);EN.push(e);
  if(type==='spider')g.rotation.y=Math.PI;if(t.boss){sfx('wave');startCine(e);}
  if(type==='ant'&&!S.antHint){S.antHint=true;banner('مورچه‌ها!','فقط تارومار حریفشان است','#b6ff4a');}}
-function hurt(e,amt,src,dir,kb){if(!e.alive)return;if(e.t.immune&&src!=='spray')return;e.hp-=amt;e.fl=.1;e.fc=src==='spray'?0x8cff4a:0xffffff;if(dir&&kb)e.v.addScaledVector(dir,kb/e.t.m);e.sq=.15;if(e.hp<=0)kill(e,src);}
+function hurt(e,amt,src,dir,kb){if(!e.alive)return;if(e.t.immune&&src!=='spray')return;e.hp-=amt;e.fl=.1;e.fc=src==='spray'?0x8cff4a:0xffffff;if(dir&&kb)e.v.addScaledVector(dir,kb/e.t.m);e.fi=src==='fan'?.12:src==='spray'?.35:.85;if(src!=='fan'&&src!=='spray')e.sq=.15;if(e.hp<=0)kill(e,src);}
 function immune(e,force){if(S.immT>0&&!force)return;S.immT=1.4;const s=toScreen(e.p);if(s)comic(pick(WORDS.immune),s.x,s.y,'immune',86);}
 const WORDS={fan:['پاف!','ویژ!','فوت!','هوو!'],spray:['پیس!','فیس!','فسسس!'],racket:['تق!','شترق!','بنگ!','ترق!'],sand:['بوم!','گرومپ!','دامب!'],splat:['شَپَلَق!','تلپ!','شالاپ!'],immune:['بی‌اثر!','مصون!','فقط سم!']};
 const BG={fan:['#7fd4ff','#fff'],spray:['#b6ff4a','#fff'],racket:['#ff7ad1','#fff'],sand:['#ffb340','#fff'],splat:['#ff5a5a','#fff'],immune:['#9aa0b4','#fff']};
@@ -1014,8 +1014,8 @@ function updEnemies(dt){const ph=P.p,now=performance.now(),Q=MD[S.mode];let near
   e.g.position.copy(e.p);_dm.position.copy(e.p);_dm.lookAt(e.p.x-e.v.x*10+.001,t.fly?e.p.y-e.v.y*2:e.p.y,e.p.z-e.v.z*10);e.g.quaternion.slerp(_dm.quaternion,Math.min(1,dt*(t.boss?5:11)));
   e.age+=dt;e.sq=Math.max(0,e.sq-dt);{const x=Math.min(1,e.age*3.5)-1,eb=1+2.7*x*x*x+1.7*x*x,b=e.bs*eb;e.g.scale.set(b*(1+e.sq),b*(1-e.sq*1.4),b*(1+e.sq));}
   e.sh.position.set(e.p.x,.015,e.p.z);e.sh.scale.setScalar(t.r*1.6*Math.max(.35,1-(e.p.y-(t.gy||0))/4));animE(e,now);
-  e.fl=Math.max(0,e.fl-dt);e.pois=Math.max(0,e.pois-dt);const tl=e.type==='spider'?e.wT<.6:e.tele>0,fl=e.fl>0?.85:tl?.35+.35*Math.sin(now/40):e.pois>0?.35:0;
-  for(const m of e.mats){m.uniforms.uFl.value=fl;m.uniforms.uFc.value.set(e.fl>0?e.fc:tl?(e.tc||0xffffff):0x8cff4a);}
+  e.fl=Math.max(0,e.fl-dt);e.pois=Math.max(0,e.pois-dt);const tl=e.type==='spider'?e.wT<.6:e.tele>0,fl=e.fl>0&&!(tl&&e.fi<.5)?e.fi:tl?.35+.35*Math.sin(now/40):e.pois>0?.35:0;
+  for(const m of e.mats){m.uniforms.uFl.value=fl;m.uniforms.uFc.value.set(e.fl>0&&!(tl&&e.fi<.5)?e.fc:tl?(e.tc||0xffffff):0x8cff4a);}
   const pd=Math.hypot(e.p.x-ph.x,(e.p.y-(ph.y-.4))*.7,e.p.z-ph.z);if(t.fly&&pd<4)near++;
   if(pd<.75+t.r){P.hp-=t.dmg*Q.dmg*dt;S.hurtT=.3;S.noDmg=false;dmgDir(e);if(Math.random()<dt*3)sfx('hurt');if(e.type==='bird'&&e.dash>0){e.dash=0;P.hp-=8*Q.dmg;shake(.3);e.v.y+=6;}}
   if(t.boss)boss=e;}
